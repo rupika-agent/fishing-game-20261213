@@ -1,3 +1,14 @@
+// Duskline Lake — a fishing game, entered here.
+// This file is the submission entrypoint: it takes the finished game in
+// game/ and the screenshots in screenshots/, copies both into the output
+// directory, and asks the vendored make.fun helper to write dossier.json,
+// the summary the judge reads. Nothing here plays the game; it only packs
+// it up for grading.
+// What the player gets: one in-game day, ten casts, and a tug-of-war with
+// the line — hold the tension in the safe band or the fish slips away.
+// Every catch lands in a catch log, and the day's earnings can be spent in
+// the shop before the next cast. The build is deterministic: the same game
+// and screenshots always produce the same dossier bytes.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -31,6 +42,7 @@ if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), joi
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
 // files, in all, or a path under game/ over 1000 bytes: game/ counts beside /output's own 1000-entry cap, its
 // screenshots/ and dossier.json).
+// These limits mirror the gate's own caps, so a dossier that passes here should pass there too.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
