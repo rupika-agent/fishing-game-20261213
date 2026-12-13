@@ -2,7 +2,7 @@
 // and the angler, the rod and its line, the bobber, each species drawn to look like itself,
 // and the interface (HUD, tension meter, catch log, cards and shop) kept off the open water.
 import {
-  PHASE_CAST, PHASE_CAUGHT, PHASE_DAYEND, PHASE_FIGHT, PHASE_LOST, PHASE_SELECT, PHASE_SHOP,
+  FIGHT, PHASE_CAST, PHASE_CAUGHT, PHASE_DAYEND, PHASE_FIGHT, PHASE_LOST, PHASE_SELECT, PHASE_SHOP,
   PHASE_WAIT, SHOP_ITEMS, SKIES, SPOTS, TIMES, VIEW, WATER_TOP,
 } from './config.js';
 
@@ -442,8 +442,9 @@ export function createRenderer(canvas) {
     const h = 18;
     panel(x - 16, y - 30, w + 32, 66, 0.8);
     text(ctx, 'LINE TENSION', x, y - 16, 12, '#b9c4d4', 'left', 700);
-    // Zones: green safe, amber strain, red snap.
-    const snap = 100 + (state.gear.line ? 20 : 0);
+    // Zones: green safe, amber strain, red snap. The snap line comes from the
+    // same FIGHT.snapBase the rules use, so the meter can never drift from them.
+    const snap = FIGHT.snapBase + (state.gear.line ? 20 : 0);
     ctx.fillStyle = '#2e9e5b';
     ctx.fillRect(x, y, (w * 55) / 140, h);
     ctx.fillStyle = '#e8a020';
